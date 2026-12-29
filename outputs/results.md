@@ -6,12 +6,12 @@
 ## Headline metrics
 
 - **Segments compared:** 5
-- **Weighted-average KPI:** 58.2049
+- **Weighted-average Working-capital days:** 58.2049
 - **Best segment:** Division 3
-- **Best KPI:** 81.5081
+- **Highest Working-capital days:** 81.5081
 - **Weakest segment:** Division 1
-- **Weakest KPI:** 33.0088
-- **Best-to-weakest gap:** 48.4993
+- **Lowest Working-capital days:** 33.0088
+- **Working-capital days range:** 48.4993
 - **Segments above weighted average:** 3
 - **Total net_working_capital_aed:** 32867251.96
 - **Total daily_revenue_aed:** 564682.12

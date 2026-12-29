@@ -43,28 +43,28 @@ def write_outputs(metrics: dict, summary: pd.DataFrame, notes: list) -> None:
 def analyse_working_capital_optimisation_analysis():
     df = load_data()
 
-    df["kpi"] = df["net_working_capital_aed"] / df["daily_revenue_aed"] * 1
+    df["working_capital_days"] = df["net_working_capital_aed"] / df["daily_revenue_aed"] * 1
     if "inventory_aed" in df.columns:
-        df["secondary_ratio"] = df["inventory_aed"] / df["daily_revenue_aed"] * 100
-    df = df.sort_values("kpi", ascending=False)
+        df["inventory_days"] = df["inventory_aed"] / df["daily_revenue_aed"]
+    df = df.sort_values("working_capital_days", ascending=False)
     weighted = df["net_working_capital_aed"].sum() / df["daily_revenue_aed"].sum() * 1
     best, worst = df.iloc[0], df.iloc[-1]
     metrics = {
         "Segments compared": int(len(df)),
-        "Weighted-average KPI": round(float(weighted), 4),
+        "Weighted-average Working-capital days": round(float(weighted), 4),
         "Best segment": str(best["division"]),
-        "Best KPI": round(float(best["kpi"]), 4),
+        "Highest Working-capital days": round(float(best["working_capital_days"]), 4),
         "Weakest segment": str(worst["division"]),
-        "Weakest KPI": round(float(worst["kpi"]), 4),
-        "Best-to-weakest gap": round(float(best["kpi"] - worst["kpi"]), 4),
-        "Segments above weighted average": int((df["kpi"] > weighted).sum()),
+        "Lowest Working-capital days": round(float(worst["working_capital_days"]), 4),
+        "Working-capital days range": round(float(best["working_capital_days"] - worst["working_capital_days"]), 4),
+        "Segments above weighted average": int((df["working_capital_days"] > weighted).sum()),
         "Total net_working_capital_aed": round(float(df["net_working_capital_aed"].sum()), 2),
         "Total daily_revenue_aed": round(float(df["daily_revenue_aed"].sum()), 2),
     }
-    cols = ["division", "net_working_capital_aed", "daily_revenue_aed", "kpi"] + (["secondary_ratio"] if "secondary_ratio" in df.columns else [])
+    cols = ["division", "net_working_capital_aed", "daily_revenue_aed", "working_capital_days"] + (["inventory_days"] if "inventory_days" in df.columns else [])
     summary = df[cols].round(4)
     notes = [
-        f"{best['division']} leads at {best['kpi']:.2f} vs a weighted average of {weighted:.2f}; {worst['division']} trails at {worst['kpi']:.2f}.",
+        f"{best['division']} leads at {best['working_capital_days']:.2f} vs a weighted average of {weighted:.2f}; {worst['division']} trails at {worst['working_capital_days']:.2f}.",
         "Weighted average (totals ratio) is used instead of a simple mean so large segments carry their proper weight.",
         "Next step in practice: split the gap into price/rate, volume/mix and cost effects before setting targets.",
     ]
